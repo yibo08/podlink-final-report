@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://yibo08.github.io/podlink-final-report/">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="preload" as="image" href="assets/product/four-displays-midnight.jpg">
-<link rel="stylesheet" href="assets/report.css?v=c9a8faaf36">
+<link rel="stylesheet" href="assets/report.css?v=2f6628a6d2">
 <script defer src="assets/report.js?v=782f1a3bf6"></script>
 </head>
 <body>
@@ -29,7 +29,7 @@
 <header id="bar">
  <div class="navwrap">
   <a class="brand" href="#overview"><svg><use href="#mark"/></svg>PodLink</a>
-  <nav aria-label="Main"><a href="#design">Design</a><a href="#app">App</a><a class="subnav" href="#faces">Faces</a><a href="#results">Results</a><a href="#reflection">Reflection</a><a class="subnav" href="#demo">Demo</a></nav>
+  <nav aria-label="Main"><a href="#design">Design</a><a href="#app">App</a><a class="subnav" href="#faces">Faces</a><a href="#results">Results</a><a href="#reflection">Reflection</a><a href="#team">Team</a><a class="subnav" href="#demo">Demo</a></nav>
   <div class="navend">
    <a class="source" href="https://github.com/ese5180/f26-t01-podlink/tree/main" aria-label="Open the private course source repository">Source code <svg><use href="#ext"/></svg></a>
    <button class="menu" aria-haspopup="dialog" aria-controls="contents" aria-label="Open final report contents"><svg><use href="#menu-icon"/></svg></button>
@@ -51,6 +51,7 @@
  <a href="#demo"><span>3.13.9</span>Demo video</a>
  <a href="#source"><span>3.13.10</span>Project source code</a>
  <a href="#disclosure"><span>3.13.11</span>AI disclosure</a>
+ <a href="#team"><span>Team 01</span>Meet the team</a>
  </nav>
 </dialog>
 <main id="main">
@@ -205,46 +206,46 @@
   <div class="evidence-head"><h3>Test results</h3><button id="expand">Expand all <svg><use href="#plus"/></svg></button></div>
   <article class="group" id="software"><h4>Software requirements · SRS</h4>
   <details class="with-proof" id="sw-01">
- <summary><span>SW-01</span><img class="thumb phone" src="assets/android/usage-day.png" alt="" loading="lazy"><strong>Usage history</strong><b>18 of 18 retained</b><svg><use href="#plus"/></svg></summary>
- <div><p>A signed update and one new draw brought the phone log to 19 events. All 18 prior records matched, including event 8’s original pod profile. We checked chart values and the previous day’s recap in the simulator.</p><div class="evidence-figs"><figure><a class="proof-link phone" href="assets/android/usage-day.png" aria-label="Enlarge Day view"><img src="assets/android/usage-day.png" alt="Day view" loading="lazy"></a><figcaption>Day view</figcaption></figure><figure><a class="proof-link phone" href="assets/android/usage-week.png" aria-label="Enlarge Week view"><img src="assets/android/usage-week.png" alt="Week view" loading="lazy"></a><figcaption>Week view</figcaption></figure><figure><a class="proof-link phone" href="assets/android/usage-month.png" aria-label="Enlarge Month view"><img src="assets/android/usage-month.png" alt="Month view" loading="lazy"></a><figcaption>Month view</figcaption></figure></div>
-  <p class="proof-note">Android emulator · Synthetic usage, grouped by hour, day and week.</p><div class="evidence-figs extended"><figure><a class="proof-link wide" href="assets/screens/usage-records.png" aria-label="Enlarge Android demo · 16 accepted and 2 over limit"><img src="assets/screens/usage-records.png" alt="Android demo · 16 accepted and 2 over limit" loading="lazy"></a><figcaption>Android demo · 16 accepted and 2 over limit</figcaption></figure></div>
+ <summary><span>SW-01</span><img width="325" height="704" class="thumb phone" src="assets/android/usage-day.png" alt="" loading="lazy"><strong>Usage history</strong><b>18 of 18 retained</b><svg><use href="#plus"/></svg></summary>
+ <div><p>A signed update and one new draw brought the phone log to 19 events. All 18 prior records matched, including event 8’s original pod profile. We checked chart values and the previous day’s recap in the simulator.</p><div class="evidence-figs"><figure><a class="proof-link phone" href="assets/android/usage-day.png" aria-label="Enlarge Day view"><img width="325" height="704" src="assets/android/usage-day.png" alt="Day view" loading="lazy"></a><figcaption>Day view</figcaption></figure><figure><a class="proof-link phone" href="assets/android/usage-week.png" aria-label="Enlarge Week view"><img width="325" height="704" src="assets/android/usage-week.png" alt="Week view" loading="lazy"></a><figcaption>Week view</figcaption></figure><figure><a class="proof-link phone" href="assets/android/usage-month.png" aria-label="Enlarge Month view"><img width="325" height="704" src="assets/android/usage-month.png" alt="Month view" loading="lazy"></a><figcaption>Month view</figcaption></figure></div>
+  <p class="proof-note">Android emulator · Synthetic usage, grouped by hour, day and week.</p><div class="evidence-figs extended"><figure><a class="proof-link wide" href="assets/screens/usage-records.png" aria-label="Enlarge Android demo · 16 accepted and 2 over limit"><img width="1100" height="684" src="assets/screens/usage-records.png" alt="Android demo · 16 accepted and 2 over limit" loading="lazy"></a><figcaption>Android demo · 16 accepted and 2 over limit</figcaption></figure></div>
   <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/mvp-v1.md">Test record <svg><use href="#ext"/></svg></a></div>
 </details>
 <details class="with-proof" id="sw-02" open>
- <summary><span>SW-02</span><img class="thumb round" src="assets/screens/over-limit.png" alt="" loading="lazy"><strong>Daily allowance</strong><b>5 accepted · 1 rejected</b><svg><use href="#plus"/></svg></summary>
- <div><p>For six physical draws, the device showed 4 → 3 → 2 → 1 → 0 → 0 left. The fourth draw gave the reminder. The phone recorded all six outcomes.</p><div class="evidence-figs"><figure><a class="proof-link round" href="assets/screens/reminder.png" aria-label="Enlarge 4 · One left"><img src="assets/screens/reminder.png" alt="4 · One left" loading="lazy"></a><figcaption>4 · One left</figcaption></figure><figure><a class="proof-link round" href="assets/screens/limit-reached.png" aria-label="Enlarge 5 · Zero left"><img src="assets/screens/limit-reached.png" alt="5 · Zero left" loading="lazy"></a><figcaption>5 · Zero left</figcaption></figure><figure><a class="proof-link round" href="assets/screens/over-limit.png" aria-label="Enlarge 6 · Rejected"><img src="assets/screens/over-limit.png" alt="6 · Rejected" loading="lazy"></a><figcaption>6 · Rejected</figcaption></figure></div>
+ <summary><span>SW-02</span><img width="240" height="240" class="thumb round" src="assets/screens/over-limit.png" alt="" loading="lazy"><strong>Daily allowance</strong><b>5 accepted · 1 rejected</b><svg><use href="#plus"/></svg></summary>
+ <div><p>For six physical draws, the device showed 4 → 3 → 2 → 1 → 0 → 0 left. The fourth draw gave the reminder. The phone recorded all six outcomes.</p><div class="evidence-figs"><figure><a class="proof-link round" href="assets/screens/reminder.png" aria-label="Enlarge 4 · One left"><img width="240" height="240" src="assets/screens/reminder.png" alt="4 · One left" loading="lazy"></a><figcaption>4 · One left</figcaption></figure><figure><a class="proof-link round" href="assets/screens/limit-reached.png" aria-label="Enlarge 5 · Zero left"><img width="240" height="240" src="assets/screens/limit-reached.png" alt="5 · Zero left" loading="lazy"></a><figcaption>5 · Zero left</figcaption></figure><figure><a class="proof-link round" href="assets/screens/over-limit.png" aria-label="Enlarge 6 · Rejected"><img width="240" height="240" src="assets/screens/over-limit.png" alt="6 · Rejected" loading="lazy"></a><figcaption>6 · Rejected</figcaption></figure></div>
   <p class="proof-note">Round display simulator · Three states from the limit test, illustrated with the production UI.</p>
   <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/mvp-v1-bringup.json">Test record <svg><use href="#ext"/></svg></a></div>
 </details>
 <details class="with-proof" id="sw-03">
- <summary><span>SW-03</span><img class="thumb phone" src="assets/iphone/9b9e-synced.png" alt="" loading="lazy"><strong>Offline recovery</strong><b>5 of 5 recovered</b><svg><use href="#plus"/></svg></summary>
- <div><p>We triggered a crash with five events waiting. All five survived the restart, and the queue cleared after the phone acknowledged them. With the app closed, <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/device-name-1.3.12-2026-11-27.json">AD87 retained its nickname</a> and reported watch face 2 and limit 60.</p><div class="evidence-figs"><figure><a class="proof-link phone" href="assets/iphone/9b9e-synced.png" aria-label="Enlarge Synced"><img src="assets/iphone/9b9e-synced.png" alt="Synced" loading="lazy"></a><figcaption>Synced</figcaption></figure><figure><a class="proof-link phone" href="assets/iphone/9b9e-offline.png" aria-label="Enlarge Saved offline"><img src="assets/iphone/9b9e-offline.png" alt="Saved offline" loading="lazy"></a><figcaption>Saved offline</figcaption></figure></div>
+ <summary><span>SW-03</span><img width="1284" height="2778" class="thumb phone" src="assets/iphone/9b9e-synced.png" alt="" loading="lazy"><strong>Offline recovery</strong><b>5 of 5 recovered</b><svg><use href="#plus"/></svg></summary>
+ <div><p>We triggered a crash with five events waiting. All five survived the restart, and the queue cleared after the phone acknowledged them. With the app closed, <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/device-name-1.3.12-2026-11-27.json">AD87 retained its nickname</a> and reported watch face 2 and limit 60.</p><div class="evidence-figs"><figure><a class="proof-link phone" href="assets/iphone/9b9e-synced.png" aria-label="Enlarge Synced"><img width="1284" height="2778" src="assets/iphone/9b9e-synced.png" alt="Synced" loading="lazy"></a><figcaption>Synced</figcaption></figure><figure><a class="proof-link phone" href="assets/iphone/9b9e-offline.png" aria-label="Enlarge Saved offline"><img width="1284" height="2778" src="assets/iphone/9b9e-offline.png" alt="Saved offline" loading="lazy"></a><figcaption>Saved offline</figcaption></figure></div>
   <p class="proof-note">iPhone · The count remains visible after disconnection. The crash recovery test is recorded separately.</p>
   <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/fleet-management-2026-11-06.json">Test record <svg><use href="#ext"/></svg></a></div>
 </details>
 <details class="with-proof" id="sw-04">
- <summary><span>SW-04</span><img class="thumb phone" src="assets/iphone/device-connections.png" alt="" loading="lazy"><strong>Device management</strong><b>4 devices saved</b><svg><use href="#plus"/></svg></summary>
- <div><p>We verified four distinct connection records on one phone. The earliest board used simulated pressure over real Bluetooth. A command on AD87 <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/find-phone-build-27-2026-11-25.json">rang a locked phone</a>. The phone also sent two boards’ heartbeats and a crash dump to Memfault.</p><div class="evidence-figs"><figure><a class="proof-link phone" href="assets/iphone/device-connections.png" aria-label="Enlarge Devices"><img src="assets/iphone/device-connections.png" alt="Devices" loading="lazy"></a><figcaption>Devices</figcaption></figure><figure><a class="proof-link round" href="assets/screens/finding.png" aria-label="Enlarge Find and stop"><img src="assets/screens/finding.png" alt="Find and stop" loading="lazy"></a><figcaption>Find and stop</figcaption></figure></div>
+ <summary><span>SW-04</span><img width="1284" height="2778" class="thumb phone" src="assets/iphone/device-connections.png" alt="" loading="lazy"><strong>Device management</strong><b>4 devices saved</b><svg><use href="#plus"/></svg></summary>
+ <div><p>We verified four distinct connection records on one phone. The earliest board used simulated pressure over real Bluetooth. A command on AD87 <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/find-phone-build-27-2026-11-25.json">rang a locked phone</a>. The phone also sent two boards’ heartbeats and a crash dump to Memfault.</p><div class="evidence-figs"><figure><a class="proof-link phone" href="assets/iphone/device-connections.png" aria-label="Enlarge Devices"><img width="1284" height="2778" src="assets/iphone/device-connections.png" alt="Devices" loading="lazy"></a><figcaption>Devices</figcaption></figure><figure><a class="proof-link round" href="assets/screens/finding.png" aria-label="Enlarge Find and stop"><img width="240" height="240" src="assets/screens/finding.png" alt="Find and stop" loading="lazy"></a><figcaption>Find and stop</figcaption></figure></div>
   <p class="proof-note">iPhone · Four saved connections. Round simulator · The buzzer can be stopped from the device.</p>
   <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/fleet-management-2026-11-06.json#L131-L258">Diagnostic records <svg><use href="#ext"/></svg></a></div>
 </details>
   </article>
 <article class="group" id="hardware"><h4>Hardware requirements · HRS</h4>
   <details class="with-proof" id="hw-01">
- <summary><span>HW-01</span><img class="thumb square" src="assets/product/four-faces-overhead.jpg" alt="" loading="lazy"><strong>Independent nodes</strong><b>4 flash checks</b><svg><use href="#plus"/></svg></summary>
- <div><p>The <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/mvp-v1.md">first board</a> and three additional boards passed separate erase, write and restore checks. Each has its own ID. The signed 1.3.13 image takes 688,171 of 700,416 bytes in its update slot.</p><div class="evidence-figs"><figure><a class="proof-link square" href="assets/product/four-faces-overhead.jpg" aria-label="Enlarge All four prototypes"><img src="assets/product/four-faces-overhead.jpg" alt="All four prototypes" loading="lazy"></a><figcaption>All four prototypes</figcaption></figure><figure><a class="proof-link square" href="assets/product/open-case-battery.jpg" aria-label="Enlarge Inside the shell"><img src="assets/product/open-case-battery.jpg" alt="Inside the shell" loading="lazy"></a><figcaption>Inside the shell</figcaption></figure></div>
+ <summary><span>HW-01</span><img width="1254" height="1254" class="thumb square" src="assets/product/four-faces-overhead.jpg" alt="" loading="lazy"><strong>Independent nodes</strong><b>4 flash checks</b><svg><use href="#plus"/></svg></summary>
+ <div><p>The <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/mvp-v1.md">first board</a> and three additional boards passed separate erase, write and restore checks. Each has its own ID. The signed 1.3.13 image takes 688,171 of 700,416 bytes in its update slot.</p><div class="evidence-figs"><figure><a class="proof-link square" href="assets/product/four-faces-overhead.jpg" aria-label="Enlarge All four prototypes"><img width="1254" height="1254" src="assets/product/four-faces-overhead.jpg" alt="All four prototypes" loading="lazy"></a><figcaption>All four prototypes</figcaption></figure><figure><a class="proof-link square" href="assets/product/open-case-battery.jpg" aria-label="Enlarge Inside the shell"><img width="1086" height="1448" src="assets/product/open-case-battery.jpg" alt="Inside the shell" loading="lazy"></a><figcaption>Inside the shell</figcaption></figure></div>
   <p class="proof-note">Prototype photos · The QSPI read, write and restore results are in the board logs.</p>
   <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/new-nodes-2026-11-04.json">Test record <svg><use href="#ext"/></svg></a></div>
 </details>
 <details class="with-proof" id="hw-02">
- <summary><span>HW-02</span><img class="thumb round" src="assets/screens/pod-profile.png" alt="" loading="lazy"><strong>Draw sensing and pod ID</strong><b>6 physical draws</b><svg><use href="#plus"/></svg></summary>
- <div><p>Six dry-air draws produced six requests. A held draw counted once. Positive pressure counted zero. The <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/tests/host/test_core.c#L204-L232">host test</a> detected 20 of 20 synthetic pulses. We checked five profiles on two boards. An unreadable pod showed as unknown.</p><div class="evidence-figs"><figure><a class="proof-link round" href="assets/screens/pod-profile.png" aria-label="Enlarge Mango · ID 0012"><img src="assets/screens/pod-profile.png" alt="Mango · ID 0012" loading="lazy"></a><figcaption>Mango · ID 0012</figcaption></figure><figure><a class="proof-link round" href="assets/screens/reminder.png" aria-label="Enlarge Allowance"><img src="assets/screens/reminder.png" alt="Allowance" loading="lazy"></a><figcaption>Allowance</figcaption></figure></div>
+ <summary><span>HW-02</span><img width="252" height="252" class="thumb round" src="assets/screens/pod-profile.png" alt="" loading="lazy"><strong>Draw sensing and pod ID</strong><b>6 physical draws</b><svg><use href="#plus"/></svg></summary>
+ <div><p>Six dry-air draws produced six requests. A held draw counted once. Positive pressure counted zero. The <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/tests/host/test_core.c#L204-L232">host test</a> detected 20 of 20 synthetic pulses. We checked five profiles on two boards. An unreadable pod showed as unknown.</p><div class="evidence-figs"><figure><a class="proof-link round" href="assets/screens/pod-profile.png" aria-label="Enlarge Mango · ID 0012"><img width="252" height="252" src="assets/screens/pod-profile.png" alt="Mango · ID 0012" loading="lazy"></a><figcaption>Mango · ID 0012</figcaption></figure><figure><a class="proof-link round" href="assets/screens/reminder.png" aria-label="Enlarge Allowance"><img width="240" height="240" src="assets/screens/reminder.png" alt="Allowance" loading="lazy"></a><figcaption>Allowance</figcaption></figure></div>
   <p class="proof-note">Round display simulator · The remaining volume is a manual estimate. The daily allowance counts draws.</p>
   <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/pod-details-1.3.3-2026-11-23.json">Pod tests <svg><use href="#ext"/></svg></a></div>
 </details>
 <details class="with-proof" id="hw-03" open>
- <summary><span>HW-03</span><img class="thumb round" src="assets/screens/round-home.png" alt="" loading="lazy"><strong>Display, touch and sound</strong><b>29.973 s to dim</b><svg><use href="#plus"/></svg></summary>
- <div><p>Touch restored the backlight from 10% to 50%. Two boards kept a 100% brightness setting after restart. We simulated tap and swipe gestures, then confirmed a long press on AD87. Find and Stop controlled the buzzer. Menu navigation preserved the count.</p><div class="evidence-figs"><figure><a class="proof-link round" href="assets/screens/round-home.png" aria-label="Enlarge Standby preview"><img src="assets/screens/round-home.png" alt="Standby preview" loading="lazy"></a><figcaption>Standby preview</figcaption></figure><figure><a class="proof-link round" href="assets/screens/finding.png" aria-label="Enlarge Buzzer control"><img src="assets/screens/finding.png" alt="Buzzer control" loading="lazy"></a><figcaption>Buzzer control</figcaption></figure></div>
+ <summary><span>HW-03</span><img width="240" height="240" class="thumb round" src="assets/screens/round-home.png" alt="" loading="lazy"><strong>Display, touch and sound</strong><b>29.973 s to dim</b><svg><use href="#plus"/></svg></summary>
+ <div><p>Touch restored the backlight from 10% to 50%. Two boards kept a 100% brightness setting after restart. We simulated tap and swipe gestures, then confirmed a long press on AD87. Find and Stop controlled the buzzer. Menu navigation preserved the count.</p><div class="evidence-figs"><figure><a class="proof-link round" href="assets/screens/round-home.png" aria-label="Enlarge Standby preview"><img width="240" height="240" src="assets/screens/round-home.png" alt="Standby preview" loading="lazy"></a><figcaption>Standby preview</figcaption></figure><figure><a class="proof-link round" href="assets/screens/finding.png" aria-label="Enlarge Buzzer control"><img width="240" height="240" src="assets/screens/finding.png" alt="Buzzer control" loading="lazy"></a><figcaption>Buzzer control</figcaption></figure></div>
   <p class="proof-note">Round display simulator · The separate backlight measurement below comes from the physical device.</p><figure class="scope">
 <svg role="img" aria-label="Measured backlight duty switches from 10 to 50 percent at 50.692 and 93.774 seconds" viewBox="0 0 580 160">
  <g class="grid"><path d="M55 38H558M55 110H558"/></g>
@@ -306,6 +307,43 @@
     <p><strong>Keep Bluetooth Low Energy.</strong> The phone already carries records, diagnostics and signed updates. We’d pause retries on the previous phone during handoff and time reconnection on both platforms.</p>
     <p><strong>Improve the fit.</strong> We’d test spring or magnetic contacts in a keyed pod seat, keep the pressure sensor and try vibration for quiet reminders. The buzzer would still help locate the device.</p>
     <p><strong>Test the market.</strong> One interviewee wanted to try PodLink. We’d compare a shared limit with separate limits on two devices and ask whether the proposed $229 price would be worth paying.</p>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="team" class="dark" aria-labelledby="team-title">
+ <div class="wrap block">
+  <div class="section-title reveal">
+   <div><p class="eyebrow">Team 01 <i></i> Penn Engineering</p><h2 id="team-title">Meet the <em>team.</em></h2></div>
+   <p>The three of us came up with PodLink together. We divided the work across hardware, mobile apps and firmware to build four working prototypes.</p>
+  </div>
+  <div class="people">
+   <article class="reveal">
+    <svg class="sketch" viewBox="0 0 114 96" aria-hidden="true">
+     <g opacity=".53"><path d="M15 48v19a42 17 0 0 0 84 0V48M15 45v-9m84 9v-9M57 49v8" stroke-dasharray="3 5"/><ellipse cx="57" cy="50" rx="42" ry="17"/><path d="M15 50v15a42 17 0 0 0 84 0V50"/></g>
+     <g class="ink"><ellipse cx="57" cy="24" rx="42" ry="17"/><ellipse cx="57" cy="24" rx="28" ry="11"/><path d="M15 24v8a42 17 0 0 0 84 0v-8M47 24h10l8-5"/></g>
+    </svg>
+    <div><h3>Ruoqi Wu</h3><p class="role">Hardware &amp; assembly</p></div>
+    <p>Ruoqi led the hardware build and physical assembly, from 3D printing the enclosures to fitting the round displays, sensors, batteries and wiring into all four units.</p>
+    <a class="textlink" href="#design">Explore the hardware <svg><use href="#arrow"/></svg></a>
+   </article>
+   <article class="reveal">
+    <svg class="sketch" viewBox="0 0 114 96" aria-hidden="true">
+     <g opacity=".53"><rect x="27" y="6" width="52" height="84" rx="11"/><path d="M46 13h14M46 83h14M36 29h15M36 36h12M36 45h7"/></g>
+     <g class="ink"><circle cx="77" cy="35" r="22"/><path d="M77 22a13 13 0 1 1-13 13M37 71v-9m8 9V51m8 20V58m8 13v-7m8 7V60" /></g>
+    </svg>
+    <div><h3>Zhiyuan Chen</h3><p class="role">Mobile apps &amp; visual design</p></div>
+    <p>Zhiyuan developed, optimized and tested the iOS and Android apps. Zhiyuan also led PodLink’s visual design and refined the user experience for switching devices, checking daily limits and exploring usage trends.</p>
+    <a class="textlink" href="#tour">Tour the app <svg><use href="#arrow"/></svg></a>
+   </article>
+   <article class="reveal">
+    <svg class="sketch" viewBox="0 0 114 96" aria-hidden="true">
+     <g opacity=".53"><rect x="24" y="15" width="66" height="66" rx="10"/><path d="M39 6v9m12-9v9m12-9v9m12-9v9M39 81v9m12-9v9m12-9v9m12-9v9M15 30h9m-9 12h9m-9 12h9m-9 12h9m66-36h9m-9 12h9m-9 12h9m-9 12h9"/><circle cx="34" cy="25" r="2"/></g>
+     <path class="ink" d="M35 57h9V38h14v19h13V38h9"/>
+    </svg>
+    <div><h3>Yibo Wang</h3><p class="role">Firmware, backend &amp; coordination</p></div>
+    <p>Yibo developed the firmware and backend, integrated Memfault and coordinated the project. Yibo also created every pitch and slide deck, organized rehearsals, finalized all written deliverables and handled most day-to-day logistics.</p>
+    <a class="textlink" href="#limit">Replay the count test <svg><use href="#arrow"/></svg></a>
    </article>
   </div>
  </div>

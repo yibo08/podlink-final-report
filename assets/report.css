@@ -573,6 +573,41 @@ details[open] .evidence-figs figure{animation:appear .42s backwards var(--curve)
 .evidence-figs figure:nth-child(3){animation-delay:.12s}
 
 /* One permanent 16:9 area for the forthcoming video. */
+/* Team illustrations draw in once as the credits come into view. */
+#team{background:radial-gradient(ellipse at 4% -40%,#183e34,transparent 65%),#0a1112}
+#team .block{padding-block:clamp(68px,7.5vw,120px)}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4.1vw,66px)}
+.people article{--tint:var(--mint);display:flex;flex-direction:column;align-items:start;border-top:1px solid #ffffff32;padding-top:32px}
+.people article:nth-child(2){--tint:#a2d8ff}
+.people article:nth-child(3){--tint:#ffd5a4}
+.people .sketch{width:94px;height:auto;stroke-width:2.3;color:var(--tint);margin:0 0 26px -9px;filter:drop-shadow(0 2px 14px color-mix(in srgb,var(--tint) 30%,transparent))}
+.people h3{font-size:clamp(27px,2.4vw,38px)}
+.people .role{margin-top:8px;color:var(--tint);font-weight:500;font-size:clamp(15px,1.15vw,18px);line-height:1.35}
+.people article>p{font-size:clamp(16px,1.23vw,19px);color:#c0c8c8;line-height:1.55;margin:18px 0 26px;text-wrap:pretty}
+.people .textlink{margin-top:auto}
+.people .textlink svg{color:var(--tint)}
+@media screen and (prefers-reduced-motion:no-preference){
+ body:not(.quiet) .people article:not(.pending) .ink{animation:sketch 1.45s var(--curve) both}
+ @keyframes sketch{from{stroke-dasharray:0 280}to{stroke-dasharray:280 280}}
+}
+@media(max-width:935px){
+ .people{grid-template-columns:1fr;gap:32px}
+ .people article{display:grid;grid-template-columns:90px 1fr;align-items:center;column-gap:24px}
+ .people .sketch{margin:0;width:85px;grid-row:1/4;align-self:start}
+ .people article>p{margin:12px 0 16px;grid-column:2}
+ .people .textlink{grid-column:2;justify-self:start}
+}
+@media(max-width:590px){
+ .people article{grid-template-columns:54px 1fr;column-gap:16px;padding-top:24px}
+ .people .sketch{margin-left:-4px;width:60px;grid-row:1;align-self:center}
+ .people .role{margin-top:4px;font-size:14px}
+ .people article>p,.people .textlink{grid-column:1/-1}
+ .people article>p{margin-top:16px}
+}
+@media print{
+ #team,.people .role,.people .sketch,.people .textlink svg{background:#fff;color:#111}
+ .people article{border-color:#bbb}
+}
 .film{background:var(--mist)}
 .film .block{padding-block:clamp(62px,7vw,105px)}
 .video-slot{position:relative;overflow:hidden;aspect-ratio:16/9;margin-top:36px;border-radius:26px;isolation:isolate;background:#050909;color:white}
