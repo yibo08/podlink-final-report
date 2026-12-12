@@ -499,8 +499,9 @@ footer .circle{background:#ffffff1f;color:white}
 /* A local light field follows the real product photograph. */
 .flow{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .marble-mode .flow{mix-blend-mode:multiply;opacity:.64}
-#ambience{width:32px;height:32px;margin-right:7px;border:1px solid #d7f8e257;background:#172b2880;color:white;border-radius:50%}
-#ambience svg{width:18px;height:18px}
+#ambience{display:grid;place-items:center;flex:none;padding:0;line-height:0;width:32px;height:32px;margin-right:7px;border:1px solid #d7f8e257;background:#172b2880;color:white;border-radius:50%}
+#ambience svg{display:block;width:20px;height:20px}
+.quiet #ambience path{fill:currentColor;stroke-width:1.2}
 .finishes span{min-width:4.4em;text-align:right}
 @media(prefers-reduced-motion:no-preference){
  .intro h1 em{background:linear-gradient(100deg,#ade8d3 23%,#effff8 38%,#96e7ea 49%,#ade8d3 62%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:opal 8s ease-in-out 1.6s infinite}
