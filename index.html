@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://yibo08.github.io/podlink-final-report/">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="preload" as="image" href="assets/product/four-displays-midnight.jpg">
-<link rel="stylesheet" href="assets/report.css?v=2f6628a6d2">
+<link rel="stylesheet" href="assets/report.css?v=e24ab4c10d">
 <script defer src="assets/report.js?v=782f1a3bf6"></script>
 </head>
 <body>
@@ -271,12 +271,62 @@
   <p class="note">December 11 regression · 13 firmware test groups, 56 Swift tests and 119 widget assertions passed. <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/scripts/test_host.sh">Firmware tests</a> · <a href="https://github.com/ese5180/f26-t01-podlink/blob/main/mobile/test.sh">App tests</a></p>
  </div>
 </section>
-<section id="power" class="dark">
- <div class="wrap block split">
+<section id="power" class="dark" aria-labelledby="worked-title">
+ <div class="wrap block">
+  <div class="section-title reveal">
+   <div><p class="eyebrow">What worked</p><h2 id="worked-title">The count<br><em>held up.</em></h2></div>
+   <p>Could a long draw count twice? Would a crash or a firmware update erase the history? We checked the records on the device and the iPhone.</p>
+  </div>
+  <div class="record-tests">
+   <article class="reveal">
+    <div class="metric"><div class="tally" role="img" aria-label="6 of 6"><strong>6</strong><span>/ 6</span></div>
+    <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h3>Draws logged correctly</h3>
+    <p>The iPhone logged five accepted draws and one over the limit. A separate three-second draw counted once because the detector waits for pressure to recover.</p>
+    <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/mvp-v1.md?plain=1#L57-L58">Dry-air test <svg><use href="#ext"/></svg></a>
+   </article>
+   <article class="reveal">
+    <div class="metric"><div class="tally" role="img" aria-label="5 of 5"><strong>5</strong><span>/ 5</span></div>
+    <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h3>Unsent events recovered</h3>
+    <p>After a controlled crash, all five events were still in local storage. The phone checked device IDs and sequence numbers for duplicates and saved each event before acknowledging it.</p>
+    <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/fleet-management-2026-11-06.json#L101-L130">Recovery log <svg><use href="#ext"/></svg></a>
+   </article>
+   <article class="reveal">
+    <div class="metric"><div class="tally" role="img" aria-label="18 of 18"><strong>18</strong><span>/ 18</span></div>
+    <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h3>Prior records unchanged</h3>
+    <p>After a signed wireless update, the next draw brought the log to 19. All prior entries matched. Each stored the pod ID and profile version in use at the time.</p>
+    <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/mvp-v1.md?plain=1#L53-L63">Update test <svg><use href="#ext"/></svg></a>
+   </article>
+  </div>
+  <div class="phone-wins">
+   <article class="reveal">
+    <svg class="signal-path" viewBox="0 0 155 64" aria-hidden="true">
+     <rect x="4" y="4" width="32" height="56" rx="7"/><path d="M16 10h8M16 54h8m-11-23 5 5 10-11"/>
+     <path class="transfer" pathLength="1" d="M47 32h47m-7-7 7 7-7 7"/>
+     <g transform="translate(112 4)"><path d="M7 18v-9a6 6 0 0 1 6-6h13a6 6 0 0 1 6 6v9M7 51H4V18h31v33H7Zm7 0v5m11-5v5M10 11h19"/><circle cx="19.5" cy="34" r="7"/></g>
+    </svg>
+    <h3>The right profile on insertion.</h3>
+    <p>We saved the Lychee test profile on the iPhone. The device recognized pod 0013 by ID and applied the profile on insertion. Across two devices, the phone and USB readings agreed on all five profiles we checked.</p>
+    <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/pod-details-1.3.3-2026-11-23.json#L183-L223">Pod profile checks <svg><use href="#ext"/></svg></a>
+   </article>
+   <article class="reveal">
+    <svg class="signal-path" viewBox="0 0 155 64" aria-hidden="true">
+     <circle cx="16" cy="15" r="11"/><circle cx="16" cy="49" r="11"/><path d="M11 15h10M11 49h10"/>
+     <path class="transfer" pathLength="1" d="M35 15h7q6 0 6 8v18q0 8-6 8h-7M48 32h32m-7-7 7 7-7 7"/>
+     <path d="M106 48a13 13 0 0 1-2-26 20 20 0 0 1 38 3 12 12 0 0 1-2 23zM109 35h6l4-10 6 16 4-6h6"/>
+    </svg>
+    <h3>Memfault traced the crash.</h3>
+    <p>The phone relayed heartbeats from two devices and a 636-byte crash dump. With matching firmware symbols, Memfault identified the assertion we deliberately triggered.</p>
+    <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/memfault.md?plain=1#L7-L13">Memfault findings <svg><use href="#ext"/></svg></a>
+   </article>
+  </div>
+  <div class="split" id="current">
   <div class="copy reveal">
-   <p class="eyebrow">What worked</p>
-   <h2><em>24.21%</em><br>less current.</h2>
-   <p>We dimmed the idle display. The clock, pressure sensor and Bluetooth stayed active. Over three paired comparisons, average current fell from 55.13 to 41.78 mA.</p>
+   <p class="eyebrow">Power use</p>
+   <h3><em>24.21%</em><br>less current.</h3>
+   <p>Dimming the idle backlight from 50% to 10% cut average current from 55.13 to 41.78 mA across three paired comparisons. The clock, pressure sensor and Bluetooth stayed active.</p>
    <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/main/docs/firmware/evidence/watchface-1.2.0-2026-11-15/ppk-three-pairs.png">View the PPK2 trace <svg><use href="#ext"/></svg></a>
   </div>
   <figure class="chart reveal">
@@ -285,11 +335,12 @@
    <figcaption>One 420-second recording at 3.7 V. Battery life still needs a full discharge test.</figcaption>
   </figure>
  </div>
+ </div>
 </section>
 <section id="reflection" class="wrap block">
  <div class="section-title reveal">
   <div><p class="eyebrow">Reflection</p><h2>What we’d<br><em>do differently.</em></h2></div>
-  <p>Local storage paid off. Each event has a device ID and sequence number. The phone saves it before acknowledging receipt, so a retry can fill a gap without double counting.</p>
+  <p>We’d test pod contacts, pressure calibration and phone handoff earlier. Each exposed a different problem once we brought the hardware and apps together.</p>
  </div>
  <div class="lessons">
   <figure><a class="studio-link" href="assets/product/four-faces-overhead.jpg"><img src="assets/product/four-faces-overhead.jpg" alt="Overhead view of four devices, each with a different watch face" width="1254" height="1254" loading="lazy"><span class="zoom circle"><svg><use href="#plus"/></svg></span></a><figcaption>Four of the nine selectable watch faces</figcaption></figure>

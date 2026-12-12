@@ -185,6 +185,65 @@ details[open] div{animation:appear .38s var(--curve)}
 details .textlink{margin-top:16px;color:var(--sage)}
 #results .note{margin-top:32px}
 /* Measured current */
+/* Measured outcomes. Each segment represents a single record in its test. */
+#power{background:radial-gradient(ellipse 75% 38% at 15% 0,#12342d,transparent),var(--night)}
+#power .section-title{grid-template-columns:1fr 1fr;gap:7%}
+#power .section-title>p{color:#c4d0cd}
+.record-tests,.phone-wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4.2vw,70px)}
+.record-tests article,.phone-wins article{display:flex;flex-direction:column;align-items:start;--accent:var(--mint)}
+.record-tests article:nth-child(2),.phone-wins article:last-child{--accent:#a2d8ff}
+.record-tests article:nth-child(3){--accent:#ffd2a0}
+.metric{width:100%}
+.tally{display:flex;align-items:baseline;gap:12px;line-height:1;font-variant-numeric:tabular-nums}
+.tally strong{font-size:clamp(66px,6.3vw,92px);font-weight:550;letter-spacing:-.048em;color:var(--accent)}
+.tally span{color:#adbbba;font-weight:500;font-size:clamp(26px,2.25vw,36px);letter-spacing:-.04em}
+.marks{display:flex;gap:clamp(3px,.42vw,7px);width:100%;margin:20px 0 26px}
+.marks i{flex:1;height:6px;border-radius:6px;background:var(--accent)}
+.record-tests h3,.phone-wins h3{font-size:clamp(23px,1.98vw,32px);line-height:1.12;letter-spacing:-.03em}
+.record-tests article>p,.phone-wins article>p{color:#bdc8c7;margin:14px 0 22px;font-size:clamp(16px,1.2vw,19px);line-height:1.5;text-wrap:pretty}
+#power .textlink{color:var(--accent,var(--mint));margin-top:auto}
+#power .textlink svg{height:.92em;width:.92em}
+.phone-wins{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.7vw,26px);margin-block:clamp(46px,5.4vw,84px)}
+.phone-wins article{padding:clamp(24px,3vw,46px);border-radius:clamp(22px,2.4vw,34px);background:linear-gradient(145deg,#142d29,#101b1b);border:1px solid #c0ffea16}
+.phone-wins article:last-child{background:linear-gradient(145deg,#142731,#101a1e)}
+.signal-path{height:54px;width:auto;color:var(--accent);stroke-width:2.4;margin-bottom:32px}
+.signal-path .transfer{stroke-dasharray:1;opacity:.72}
+#current{border-top:1px solid var(--line);padding-top:clamp(56px,6vw,90px)}
+#current h3{font-size:clamp(45px,5vw,80px);line-height:1.02;margin-bottom:24px}
+#current .copy .textlink{margin-top:26px}
+@media screen and (prefers-reduced-motion:no-preference){
+ body:not(.quiet) .record-tests .reveal:not(.pending) .marks{animation:fill-marks 1.1s .15s var(--curve) both}
+ body:not(.quiet) .phone-wins .reveal:not(.pending) .transfer{animation:send-record 1.25s .2s var(--curve) both}
+ @keyframes fill-marks{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes send-record{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@media(max-width:850px){
+ #power .section-title{grid-template-columns:1fr;gap:18px}
+ .record-tests{grid-template-columns:1fr;gap:0}
+ .record-tests article{display:grid;grid-template-columns:28% 1fr;column-gap:8%;grid-template-rows:auto auto 1fr;align-items:start;border-top:1px solid var(--line);padding-block:28px}
+ .record-tests h3,.record-tests article>p,.record-tests .textlink{grid-column:2;justify-self:start}
+ .record-tests h3{grid-row:1}.record-tests article>p{grid-row:2;margin-block:10px 14px}
+ .record-tests .metric{grid-column:1;grid-row:1/4}
+ .record-tests .marks{margin:14px 0 0}
+ .phone-wins{margin-top:14px}
+}
+@media(max-width:680px){
+ .phone-wins{grid-template-columns:1fr}
+ .signal-path{height:44px;margin-bottom:22px}
+}
+@media(max-width:570px){
+ .record-tests article{display:flex}
+ .record-tests .tally{gap:8px}.tally strong{font-size:54px}.tally span{font-size:23px}
+ .record-tests .marks{margin:14px 0 21px}
+ .marks i{height:5px}
+ .record-tests article>p,.phone-wins article>p{text-wrap:wrap}
+}
+@media print{
+ #power,#power .phone-wins article{background:white}
+ #power :is(.tally strong,.tally span,.textlink,.signal-path){color:#122f28}
+ .marks i{background:#316a5a}
+}
+
 .legend{justify-content:flex-end;gap:25px;font-size:14px;font-weight:500;color:#dbe1df}
 .legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#d5d9da;margin-right:7px}
 .legend span+span:before{background:var(--mint)}

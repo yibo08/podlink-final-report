@@ -1,6 +1,6 @@
 # PodLink · ESE 5180 final report
 
-[Open the report](https://yibo08.github.io/podlink-final-report/) · [App tour](https://yibo08.github.io/podlink-final-report/#tour) · [Watch faces](https://yibo08.github.io/podlink-final-report/#faces) · [Validation results](https://yibo08.github.io/podlink-final-report/#results) · [Hardware gallery](https://yibo08.github.io/podlink-final-report/#design) · [Team](https://yibo08.github.io/podlink-final-report/#team) · [Demo](https://yibo08.github.io/podlink-final-report/#demo)
+[Open the report](https://yibo08.github.io/podlink-final-report/) · [App tour](https://yibo08.github.io/podlink-final-report/#tour) · [Watch faces](https://yibo08.github.io/podlink-final-report/#faces) · [Validation results](https://yibo08.github.io/podlink-final-report/#results) · [What worked](https://yibo08.github.io/podlink-final-report/#power) · [Hardware gallery](https://yibo08.github.io/podlink-final-report/#design) · [Team](https://yibo08.github.io/podlink-final-report/#team) · [Demo](https://yibo08.github.io/podlink-final-report/#demo)
 
 ## For graders
 
