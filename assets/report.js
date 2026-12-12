@@ -62,7 +62,7 @@
     find('.full', viewer).href = src;
     viewer.showModal();
   }
-  for (const link of all('.alert-link, .studio-link')) {
+  for (const link of all('.alert-link, .studio-link, .proof-link')) {
     link.onclick = e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
@@ -73,6 +73,7 @@
   swatches.forEach((button, i) => {
     button.onclick = () => {
       document.body.classList.toggle('marble-mode', i === 1);
+      if (ctx) draw(elapsed);
       find('#finish').textContent = ['Midnight', 'Marble'][i];
       swatches.forEach((el, j) => el.setAttribute('aria-pressed', i === j));
       all('.scene img').forEach((el, j) => el.setAttribute('aria-hidden', i !== j));
@@ -135,6 +136,9 @@
   let timer;
   function paint(n) {
     step = n;
+    const dial = find('.dial');
+    dial.classList.remove('signal');
+    requestAnimationFrame(() => requestAnimationFrame(() => dial.classList.add('signal')));
     const left = sequence[n];
     find('#left').textContent = left;
     find('#outcome').textContent = messages[n];
@@ -163,6 +167,188 @@
   };
   steps.forEach((el, n) => { el.onclick = () => { paint(n); stop(); }; });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+  // A light ribbon responds to the pointer. Pause the canvas when it leaves the viewport.
+  const motionButton = find('#ambience');
+  let paused = false;
+  const motionOK = () => !paused && !reduce.matches;
+  const flow = find('.flow');
+  const ctx = flow.getContext('2d');
+  let width, height, penX=.45, penY=.5, targetX=.45, targetY=.5, inView=true;
+  let frame=0, last=0, elapsed=0;
+  function resizeFlow() {
+    const scale = Math.min(1.5, window.devicePixelRatio || 1);
+    width = flow.clientWidth;
+    height = flow.clientHeight;
+    if (!width || !height) return;
+    flow.width = Math.round(width * scale);
+    flow.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    draw(elapsed);
+  }
+  const TAU = 2 * Math.PI;
+  function draw(t) {
+    if (!width || !height) return;
+    ctx.clearRect(0, 0, width, height);
+    const light = document.body.classList.contains('marble-mode');
+    const wide = width > 750 && width / height > 1.15;
+    const bandY = height * (wide ? .83 : .56);
+    const amp = Math.min(120, height * .12);
+    const ink = ctx.createLinearGradient(0, 0, width, 0);
+    const hues = light ? ['#458f99','#138773','#6b80ae','#b5d3cb'] : ['#69a5ff','#8cf6e2','#66e4ab','#86baff'];
+    hues.forEach((c,i) => ink.addColorStop(i/3,c));
+    const base = (x, a) => bandY
+      + amp * (.37 * Math.sin(x * 7.9 - t + a * 1.6)
+      + .25 * Math.cos(x * 14 + t * .55 - a * .82)
+      + (.85 - x) * Math.sin(x * 3.4 + a * 1.7 + t * .66) * .45
+      + .7 * (penY - .5) * Math.exp(-35 * (x - penX)**2));
+    ctx.lineWidth = .85;
+    ctx.strokeStyle = ink;
+    ctx.fillStyle = ink;
+    ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+    const lines = wide ? 24 : 14;
+    for (let i=0; i<lines; i++) {
+      const a = (i / (lines-1) - .5) * 1.7;
+      ctx.beginPath();
+      for (let j=0; j<=104; j++) {
+        const x = j/104;
+        const y = base(x, a);
+        if (j) ctx.lineTo(x * width, y); else ctx.moveTo(0, y);
+      }
+      ctx.globalAlpha = (wide ? .16 : .105) * (1 - Math.abs(a)*.84);
+      ctx.stroke();
+    }
+    for (let j=0; j<42; j++) {
+      const x=(.618033*j + t * (.033 + .008 * (j%5))) % 1;
+      const y=base(x, .75 * Math.sin(3*j)) + amp*.07*Math.sin(j*13+t);
+      ctx.globalAlpha = (.27+.22*Math.cos(t*2+j*9))*Math.sin(x*Math.PI);
+      ctx.beginPath();
+      ctx.arc(x*width,y, j%5 ? .86 : 1.75, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function tick(now) {
+    frame = 0;
+    if (!motionOK() || !inView || document.hidden) return;
+    const delta = now - last;
+    if (delta >= 32) {
+      elapsed += .00063 * Math.min(60, delta);
+      last = now;
+      penX += (targetX - penX) * .11;
+      penY += (targetY - penY) * .11;
+      draw(elapsed);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function startFlow() {
+    if (ctx && !frame && inView && !document.hidden && motionOK()) frame = requestAnimationFrame(tick);
+  }
+  if (ctx) {
+    hero.addEventListener('pointermove', e => {
+      const rect = hero.getBoundingClientRect();
+      targetX = (e.clientX-rect.x)/rect.width;
+      targetY = (e.clientY-rect.y)/rect.height;
+    }, {passive:true});
+    hero.addEventListener('pointerleave', () => { targetX = .45; targetY = .5; });
+    new ResizeObserver(resizeFlow).observe(hero);
+    new IntersectionObserver(([e]) => { inView=e.isIntersecting; startFlow(); }).observe(hero);
+    document.addEventListener('visibilitychange', startFlow);
+    reduce.addEventListener('change', startFlow);
+    startFlow();
+  }
+  motionButton.onclick = () => {
+    paused = !paused;
+    document.body.classList.toggle('quiet', paused);
+    const label = paused ? 'Resume background motion' : 'Pause background motion';
+    motionButton.setAttribute('aria-label', label);
+    motionButton.title = label;
+    find('path', motionButton).setAttribute('d', paused ? 'M7 5 19 12 7 19Z' : 'M9 6v12M15 6v12');
+    if (paused) {
+      document.querySelectorAll('.pending').forEach(e => e.classList.remove('pending'));
+      document.documentElement.style.scrollBehavior = 'auto';
+    } else document.documentElement.style.scrollBehavior = '';
+    startFlow();
+  };
+
+  // Move each item the shortest way around a circular strip.
+  function strip(root, selector, initial, render) {
+    const cards = Array.from(root.querySelectorAll(selector));
+    const size = cards.length;
+    let selected = initial;
+    function show(index, focus = false) {
+      selected = (index + size) % size;
+      cards.forEach((card, i) => {
+        const offset = (i - selected + size) % size;
+        const pos = offset > size / 2 ? offset - size : offset;
+        card.dataset.position = pos;
+        card.tabIndex = pos === 0 ? 0 : -1;
+        card.setAttribute('aria-hidden', pos !== 0);
+        if (card.classList.contains('face')) card.setAttribute('aria-pressed', pos === 0);
+      });
+      render(selected, cards[selected]);
+      if (focus) cards[selected].focus({preventScroll:true});
+    }
+    const prev = () => show(selected - 1);
+    const next = () => show(selected + 1);
+    find('.prev', root).onclick = prev;
+    find('.next', root).onclick = next;
+    const stage = cards[0].parentElement;
+    let swipe;
+    stage.addEventListener('touchstart', e => {swipe = e.touches.length===1 ? e.touches[0] : null;}, {passive:true});
+    stage.addEventListener('touchend', e => {
+      if (!swipe) return;
+      const dx=swipe.clientX - e.changedTouches[0].clientX;
+      const dy=swipe.clientY - e.changedTouches[0].clientY;
+      if (Math.abs(dx)>Math.max(34,Math.abs(dy)*1.5)) dx>0 ? next() : prev();
+      swipe=null;
+    }, {passive:true});
+    root.addEventListener('keydown', e => {
+      if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      show(selected + (e.key==='ArrowRight' ? 1 : -1), true);
+    });
+    cards.forEach((card,i) => {
+      card.onclick = () => {
+        if (selected === i && card.classList.contains('screen-shot')) {
+          const img = find('img', card);
+          openImage(img.src,img.alt);
+        } else if (selected === i) next();
+        else show(i);
+      };
+    });
+    show(initial);
+    return show;
+  }
+  const pages = all('.tour-tabs button');
+  const selectPage = strip(find('#tour'), '.screen-shot', 0, (index) => {
+    all('.tour-desc>div').forEach((el,i) => { el.hidden = i!==index; });
+    pages.forEach((btn,i) => btn.setAttribute('aria-pressed',i===index));
+    all('.screen-shot').forEach((el,i) => el.setAttribute('aria-label', (i===index?'Enlarge ':'Select ')+pages[i].textContent));
+    find('.tour-index b').textContent = String(index+1).padStart(2,'0');
+    find('.tour-index').style.setProperty('--tour-progress',(index+1)/pages.length);
+  });
+  pages.forEach((btn,i) => { btn.onclick=() => selectPage(i); });
+  find('.tour .zoom').onclick = () => find('.screen-shot[data-position="0"]').click();
+  const faces = find('#faces');
+  strip(faces, '.face', 2, (index,card) => {
+    faces.style.setProperty('--accent',card.dataset.color);
+    faces.style.setProperty('--hue',card.dataset.color);
+    find('.face-footer h3').textContent = card.getAttribute('aria-label');
+    find('.face-footer span').textContent = String(index+1).padStart(2,'0')+' / 09';
+  });
+  const orbit = find('.orbit');
+  orbit.addEventListener('pointermove', e => {
+    if (!motionOK() || e.pointerType!=='mouse') return;
+    const r = orbit.getBoundingClientRect();
+    orbit.style.setProperty('--rx', (0.5-(e.clientY-r.top)/r.height)*16+'deg');
+    orbit.style.setProperty('--ry', ((e.clientX-r.left)/r.width-0.5)*24+'deg');
+  }, {passive:true});
+  orbit.addEventListener('pointerleave', () => {
+    orbit.style.removeProperty('--rx');
+    orbit.style.removeProperty('--ry');
+  });
 
   const results = all('#results details');
   const expand = find('#expand');
