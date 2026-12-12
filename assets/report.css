@@ -7,7 +7,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 -apple-
 ::selection{color:#06110f;background:#b0f8db}
 :is(h1,h2,h3,h4,p,figure){margin:0}
 :is(h1,h2,h3){text-wrap:balance}
-:is(h1,h2){font-size:clamp(50px,5.45vw,90px);font-weight:600;line-height:1.01;letter-spacing:-.042em}
+:is(h1,h2){font-size:clamp(50px,5.45vw,90px);font-weight:600;line-height:1.01;letter-spacing:-.034em}
 h3{font-size:clamp(25px,2.5vw,41px);font-weight:600;letter-spacing:-.034em;line-height:1.1}
 em{font-style:normal;color:#747a7b}
 a,button{color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -81,7 +81,7 @@ dialog[open]{animation:appear .36s var(--curve) both}
 .hero-inner{height:100svh;min-height:640px;max-height:1080px;display:flex;align-items:center;position:relative;padding-block:calc(var(--nav) + 26px) 80px;width:min(1390px,100% - 2 * var(--gap))}
 .intro{width:52%;position:relative;translate:0 calc(var(--hero,0)*-7%)}
 .intro>*{animation:appear .95s var(--curve) backwards}
-.intro h1{font-size:clamp(77px,min(7.68vw,13.75vh),140px);line-height:.94;letter-spacing:-.041em;word-spacing:.03em;animation-delay:.05s}
+.intro h1{font-size:clamp(77px,min(7.68vw,13.75vh),140px);line-height:.94;letter-spacing:-.032em;word-spacing:.025em;animation-delay:.05s}
 .intro h1 em{color:#b4edd9;transition:color .5s}
 .intro .eyebrow{color:#dce8e4;margin-bottom:28px;letter-spacing:.14em;font-size:12px}
 .deck{font-size:clamp(18px,1.53vw,24px);line-height:1.38;letter-spacing:-.024em;color:#ced5d4;margin:29px 0 0;max-width:min(88%,21.6em);animation-delay:.11s;text-wrap:pretty}
@@ -403,6 +403,20 @@ footer .circle{background:#ffffff1f;color:white}
  .hero-inner{padding-bottom:85vw}
  .hero .scene{height:85vw}
  .hero .scene img.night{object-position:98% 45%}
+}
+/* Tall desktop monitors keep the whole group in view. */
+@media(min-width:1051px) and (max-aspect-ratio:4/5){
+ .hero{background:#03090a}
+ .hero-inner{height:auto;max-height:none;display:block;padding:calc(var(--nav) + min(4.5vw,74px)) 0 83vw}
+ .intro{text-align:center;width:100%}
+ .intro .eyebrow,.actions{justify-content:center}
+ .intro h1{font-size:min(10vw,158px)}
+ .intro .deck{margin:25px auto 0;font-size:clamp(21px,2.1vw,32px)}
+ .hero .scene{inset:auto 0 0;height:83vw}
+ .hero .scene img.night{object-position:95% center;mask-image:linear-gradient(transparent,#000 12%)}
+ .scene img.day{width:100%;object-position:center 46%;mask-image:linear-gradient(transparent,#000 12%)}
+ .hero .scene:after{background:linear-gradient(0deg,#03090aef,transparent 18%,transparent 82%,#03090a)}
+ .marble-mode .hero .scene:after{background:linear-gradient(0deg,#e1e1e0,transparent 21%,transparent 79%,#e1e1e0)}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
