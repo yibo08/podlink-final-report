@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081010">
+<title>PodLink — Less, on your terms. · ESE 5180</title>
+<meta name="description" content="Four dry-air prototypes, a daily draw limit and a phone app. Explore PodLink's design, real device tests and engineering decisions. University of Pennsylvania, ESE 5180.">
+<meta name="robots" content="noindex, noarchive">
+<meta property="og:title" content="PodLink — Less, on your terms.">
+<meta property="og:description" content="An offline daily counter for adults who vape. Explore the hardware, app and test results.">
+<meta property="og:image" content="https://yibo08.github.io/podlink-final-report/assets/product/lineup-midnight.jpg">
+<link rel="canonical" href="https://yibo08.github.io/podlink-final-report/">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" as="image" href="assets/product/four-displays-midnight.jpg">
+<link rel="stylesheet" href="assets/report.css">
+<script defer src="assets/report.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 48 48"><path d="M19 4a20.6 20.6 0 1 0 25 25M40 16a18 18 0 0 0-8-8M24 16v8l6 5" stroke-width="4.8"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+<symbol id="menu-icon" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to the report</a>
+<header id="bar">
+ <div class="navwrap">
+  <a class="brand" href="#overview"><svg><use href="#mark"/></svg>PodLink</a>
+  <nav aria-label="Main"><a href="#design">Design</a><a href="#app">App</a><a href="#results">Results</a><a href="#reflection">Reflection</a></nav>
+  <div class="navend">
+   <a class="source" href="https://github.com/ese5180/f26-t01-podlink/tree/yibo" aria-label="Open the private course source repository">Source code <svg><use href="#ext"/></svg></a>
+   <button class="menu" aria-haspopup="dialog" aria-controls="contents" aria-label="Open final report contents"><svg><use href="#menu-icon"/></svg></button>
+  </div>
+ </div>
+ <div class="progress"></div>
+</header>
+<dialog id="contents" aria-labelledby="contents-title">
+ <div class="panel-title"><h2 id="contents-title">Final report</h2><button class="close circle" aria-label="Close contents"><svg><use href="#plus"/></svg></button></div>
+ <nav aria-label="Report sections">
+ <a href="#overview"><span>3.13.1</span>Website overview</a>
+ <a href="#software"><span>3.13.2</span>Software validation (SRS)</a>
+ <a href="#hardware"><span>3.13.3</span>Hardware validation (HRS)</a>
+ <a href="#power"><span>3.13.4</span>What worked</a>
+ <a href="#issues"><span>3.13.5</span>What went wrong</a>
+ <a href="#approach"><span>3.13.6</span>Time and budget</a>
+ <a href="#decisions"><span>3.13.7</span>Design decisions</a>
+ <a href="#design"><span>3.13.8</span>Prototype gallery</a>
+ <a href="#demo"><span>3.13.9</span>Demo video</a>
+ <a href="#source"><span>3.13.10</span>Project source code</a>
+ <a href="#disclosure"><span>3.13.11</span>AI disclosure</a>
+ </nav>
+</dialog>
+<main id="main">
+<section class="hero dark" id="overview" aria-labelledby="hero-title">
+ <div class="scene">
+  <img class="night" src="assets/product/four-displays-midnight.jpg" alt="Four PodLink prototypes with illuminated round displays, arranged on a dark surface" width="1672" height="941" fetchpriority="high">
+  <img class="day" src="assets/product/four-displays-marble.jpg" alt="Four white PodLink prototypes arranged on marble" width="1122" height="1402" aria-hidden="true">
+ </div>
+ <div class="wrap hero-inner">
+  <div class="intro">
+   <p class="eyebrow">ESE 5180 <i></i> Final report</p>
+   <h1 id="hero-title">Less, on<br><em>your terms.</em></h1>
+   <p class="deck">PodLink helps adults who vape set a daily limit and see how many draws remain, even without a phone.</p>
+   <div class="actions"><a class="button" href="#design">Explore PodLink <svg class="down"><use href="#arrow"/></svg></a><a class="textlink" href="#results">Test results <svg><use href="#arrow"/></svg></a></div>
+  </div>
+  <div class="hero-foot">
+   <span>University of Pennsylvania <b>/</b> Team 01</span>
+   <div class="finishes" role="group" aria-label="Choose a studio photo">
+    <span id="finish" aria-live="polite">Midnight</span>
+    <button class="swatch midnight" aria-label="Midnight background" aria-pressed="true"></button>
+    <button class="swatch marble" aria-label="Marble background" aria-pressed="false"></button>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="design" class="block wrap">
+ <div class="section-title reveal">
+  <div><p class="eyebrow">The hardware</p><h2>Four devices.<br><em>Ten pods.</em></h2></div>
+  <p>Each device tracks its own daily limit. Swap a pod and PodLink reads its ID to find the right profile. Our classroom prototypes use dry air, with no liquid, heat or aerosol.</p>
+ </div>
+ <figure class="gallery reveal" aria-label="Studio gallery" aria-roledescription="carousel">
+  <div class="gallery-stage">
+   <div class="view selected"><img src="assets/product/lineup-stone.jpg" width="1536" height="1024" alt="All four assembled units in a row on pale stone"></div>
+   <div class="view" aria-hidden="true"><img src="assets/product/lineup-midnight.jpg" width="1672" height="941" loading="lazy" alt="Four watch faces on the round displays against a dark background"></div>
+   <div class="view inside" aria-hidden="true"><img src="assets/product/open-case-battery.jpg" width="1086" height="1448" loading="lazy" alt="Exposed battery in the back cover and wiring in the open housing"><div><strong>3.7 V</strong><p>The battery sits in the rear cover and connects through the fuel gauge to the display board.</p></div></div>
+   <div class="view inside pale" aria-hidden="true"><img src="assets/product/gauge-and-wiring.jpg" width="1086" height="1448" loading="lazy" alt="MAX17048 gauge and hand-wired electronics under the display"><div><strong>MAX17048</strong><p>The fuel gauge estimates charge. Both screens show an unknown level if a reading fails.</p></div></div>
+   <button class="zoom circle" aria-label="Enlarge selected photograph"><svg><use href="#plus"/></svg></button>
+  </div>
+  <figcaption>
+   <div class="caption"><span class="index">01 / 04</span><strong aria-live="polite">Four working prototypes</strong></div>
+   <div class="controls"><button class="circle prev" aria-label="Previous photograph"><svg class="back"><use href="#arrow"/></svg></button><button class="circle next" aria-label="Next photograph"><svg><use href="#arrow"/></svg></button></div>
+  </figcaption>
+ </figure>
+</section>
+<section id="limit" class="dark">
+ <div class="wrap block split">
+  <div class="copy reveal">
+   <p class="eyebrow">The daily limit</p>
+   <h2>Every draw<br>counts <em>once.</em></h2>
+   <p>A pressure drop signals a draw. The sensor waits for pressure to recover before it can count again. A three-second hold counted once in our bench test.</p>
+   <p>We set a limit of five. The fourth draw triggered a reminder. The fifth used the last allowance. The device rejected the sixth.</p>
+   <button id="replay" class="button"><svg><use href="#play"/></svg><span>Replay the test</span></button>
+  </div>
+  <div class="trial reveal">
+   <div class="dial">
+    <svg viewBox="0 0 340 340" aria-hidden="true"><circle class="ticks" pathLength="60" cx="170" cy="170" r="163"/><circle class="base" cx="170" cy="170" r="141"/><circle id="gauge" pathLength="100" cx="170" cy="170" r="141"/></svg>
+    <div class="readout"><small>Remaining</small><strong id="left">5</strong><span id="outcome">Daily limit set</span></div>
+   </div>
+   <div class="steps" role="group" aria-label="Select a step in the six-draw test">
+   <button aria-label="Start of test" aria-pressed="true">Start</button><button aria-label="Draw 1" aria-pressed="false">1</button><button aria-label="Draw 2" aria-pressed="false">2</button><button aria-label="Draw 3" aria-pressed="false">3</button><button aria-label="Draw 4" aria-pressed="false">4</button><button aria-label="Draw 5" aria-pressed="false">5</button><button aria-label="Draw 6" aria-pressed="false">6</button>
+   </div>
+   <small id="step-note" aria-live="polite">Recorded test · 6 physical draws</small>
+  </div>
+ </div>
+</section>
+<section class="app wrap block" id="app">
+ <div class="showcase reveal">
+  <div class="handset">
+   <img class="selected" src="assets/iphone/device-connections.png" width="1284" height="2778" alt="The iPhone lists four saved devices, including two currently connected">
+   <img src="assets/iphone/9b9e-synced.png" width="1284" height="2778" alt="Device 9B9E with a live count of 15 remaining" aria-hidden="true" loading="lazy">
+   <img src="assets/iphone/9b9e-offline.png" width="1284" height="2778" alt="The same device after disconnecting with its saved count and uncertain pod status" aria-hidden="true" loading="lazy">
+  </div>
+  <button class="zoom circle" aria-label="Enlarge iPhone screenshot"><svg><use href="#plus"/></svg></button>
+ </div>
+ <div class="app-copy">
+  <div class="reveal"><p class="eyebrow">The companion app</p><h2>Live or saved.<br><em>Know which.</em></h2></div>
+  <div class="steps-app" role="group" aria-label="Select an iPhone screenshot">
+   <button aria-pressed="true"><span>01</span><strong>Choose a device</strong><small>All four devices have connected to this iPhone. F301 and 9B9E were online when we captured the screen.</small></button>
+   <button aria-pressed="false"><span>02</span><strong>Check what’s left</strong><small>9B9E shows 15 draws left today and 85% battery. The synced view identifies the attached pod.</small></button>
+   <button aria-pressed="false"><span>03</span><strong>Go offline</strong><small>The saved count stays visible. The app marks the pod as uncertain until it can check again.</small></button>
+  </div>
+  <p class="note">iPhone 13 Pro Max &nbsp;·&nbsp; Build 39 &nbsp;·&nbsp; December 11, 2026</p>
+ </div>
+</section>
+<section id="results" class="mist">
+ <div class="wrap block">
+  <div class="section-title reveal">
+   <div><p class="eyebrow">Validation</p><h2>On the bench.<br><em>In the logs.</em></h2></div>
+   <p>Expand a result for its test method and evidence. Linked records open in the private course repository for authorized reviewers.</p>
+  </div>
+  <div class="evidence-head"><h3>Test results</h3><button id="expand">Expand all <svg><use href="#plus"/></svg></button></div>
+  <article class="group" id="software"><h4>Software requirements · SRS</h4>
+  <details>
+ <summary><span>SW-01</span><strong>Usage history</strong><b>18 of 18 retained</b><svg><use href="#plus"/></svg></summary>
+ <div><p>A signed update and one new draw brought the phone log to 19 events. All 18 prior records matched, including event 8’s original pod profile. We checked chart values and the previous day’s recap in the simulator.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/mvp-v1.md">Test record <svg><use href="#ext"/></svg></a></div>
+</details>
+<details>
+ <summary><span>SW-02</span><strong>Daily allowance</strong><b>5 accepted · 1 rejected</b><svg><use href="#plus"/></svg></summary>
+ <div><p>For six physical draws, the device showed 4 → 3 → 2 → 1 → 0 → 0 left. The fourth draw gave the reminder. The phone recorded all six outcomes.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/mvp-v1-bringup.json">Test record <svg><use href="#ext"/></svg></a></div>
+</details>
+<details>
+ <summary><span>SW-03</span><strong>Offline recovery</strong><b>5 of 5 recovered</b><svg><use href="#plus"/></svg></summary>
+ <div><p>We triggered a crash with five events waiting. All five survived the restart, and the queue cleared after the phone acknowledged them. With the app closed, <a href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/device-name-1.3.12-2026-11-27.json">AD87 retained its nickname</a> and reported watch face 2 and limit 60.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/fleet-management-2026-11-06.json">Test record <svg><use href="#ext"/></svg></a></div>
+</details>
+<details>
+ <summary><span>SW-04</span><strong>Device management</strong><b>4 devices saved</b><svg><use href="#plus"/></svg></summary>
+ <div><p>We verified four distinct connection records on one phone. The earliest board used simulated pressure over real Bluetooth. A command on AD87 <a href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/find-phone-build-27-2026-11-25.json">rang a locked phone</a>. The phone also sent two boards’ heartbeats and a crash dump to Memfault.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/final-regression-2026-12-11.json">Test record <svg><use href="#ext"/></svg></a></div>
+</details>
+  </article>
+<article class="group" id="hardware"><h4>Hardware requirements · HRS</h4>
+  <details>
+ <summary><span>HW-01</span><strong>Independent nodes</strong><b>4 flash checks</b><svg><use href="#plus"/></svg></summary>
+ <div><p>The <a href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/mvp-v1.md">first board</a> and three additional boards passed separate erase, write and restore checks. Each has its own ID. The signed 1.3.13 image takes 688,171 of 700,416 bytes in its update slot.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/new-nodes-2026-11-04.json">Test record <svg><use href="#ext"/></svg></a></div>
+</details>
+<details>
+ <summary><span>HW-02</span><strong>Draw sensing and pod ID</strong><b>6 physical draws</b><svg><use href="#plus"/></svg></summary>
+ <div><p>Six dry-air draws produced six requests. A held draw counted once. Positive pressure counted zero. The <a href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/final-regression-2026-12-11.json">host test</a> detected 20 of 20 synthetic pulses. We checked five profiles on two boards. An unreadable pod showed as unknown.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/pod-details-1.3.3-2026-11-23.json">Pod tests <svg><use href="#ext"/></svg></a></div>
+</details>
+<details>
+ <summary><span>HW-03</span><strong>Display, touch and sound</strong><b>29.973 s to dim</b><svg><use href="#plus"/></svg></summary>
+ <div><p>Touch restored the backlight from 10% to 50%. Two boards kept a 100% brightness setting after restart. We simulated tap and swipe gestures, then confirmed a long press on AD87. Find and Stop controlled the buzzer. Menu navigation preserved the count.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/watchface-1.2.0-2026-11-15/la-touch-wake.png">Saleae trace <svg><use href="#ext"/></svg></a></div>
+</details>
+  </article>
+<article class="group" id="security"><h4>Security checks</h4>
+  <details>
+ <summary><span>SEC-01</span><strong>Authorized access</strong><b>Unpaired read denied</b><svg><use href="#plus"/></svg></summary>
+ <div><p>An unpaired client could not read device records. Pairing requires local confirmation before the app can use the protected Bluetooth services.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/board-demo.json">Test record <svg><use href="#ext"/></svg></a></div>
+</details>
+<details>
+ <summary><span>SEC-02</span><strong>Signed firmware</strong><b>Rollback verified</b><svg><use href="#plus"/></svg></summary>
+ <div><p>We interrupted a download on one board with simulated usage. Counts survived. MCUboot rejected altered images and images signed by a different key. It rolled back a build that never confirmed startup.</p><a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/section-3.5.md">Test record <svg><use href="#ext"/></svg></a></div>
+</details>
+  </article>
+  <p class="note"><a href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/final-regression-2026-12-11.json">December 11 regression</a> · 13 firmware test groups, 56 Swift tests and 119 widget assertions passed.</p>
+ </div>
+</section>
+<section id="power" class="dark">
+ <div class="wrap block split">
+  <div class="copy reveal">
+   <p class="eyebrow">What worked</p>
+   <h2><em>24.21%</em><br>less current.</h2>
+   <p>We dimmed the idle display. The clock, pressure sensor and Bluetooth stayed active. Over three paired comparisons, average current fell from 55.13 to 41.78 mA.</p>
+   <a class="textlink" href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/docs/firmware/evidence/watchface-1.2.0-2026-11-15/ppk-three-pairs.png">View the PPK2 trace <svg><use href="#ext"/></svg></a>
+  </div>
+  <figure class="chart reveal">
+   <div class="legend"><span>50% backlight</span><span>10% backlight</span></div>
+   <div class="pair"><span>Pair 01</span><div><div style="--ma:54.89">54.89 mA</div><div style="--ma:41.44">41.44 mA</div></div></div><div class="pair"><span>Pair 02</span><div><div style="--ma:55.15">55.15 mA</div><div style="--ma:41.93">41.93 mA</div></div></div><div class="pair"><span>Pair 03</span><div><div style="--ma:55.34">55.34 mA</div><div style="--ma:41.98">41.98 mA</div></div></div>
+   <figcaption>One 420-second recording at 3.7 V. Battery life still needs a full discharge test.</figcaption>
+  </figure>
+ </div>
+</section>
+<section id="reflection" class="wrap block">
+ <div class="section-title reveal">
+  <div><p class="eyebrow">Reflection</p><h2>What we’d<br><em>do differently.</em></h2></div>
+  <p>Local storage paid off. Each event has a device ID and sequence number. The phone saves it before acknowledging receipt, so a retry can fill a gap without double counting.</p>
+ </div>
+ <div class="lessons">
+  <figure><a class="studio-link" href="assets/product/four-faces-overhead.jpg"><img src="assets/product/four-faces-overhead.jpg" alt="Overhead view of four devices, each with a different watch face" width="1254" height="1254" loading="lazy"><span class="zoom circle"><svg><use href="#plus"/></svg></span></a><figcaption>Four of the nine selectable watch faces</figcaption></figure>
+  <div class="prose">
+   <article id="issues"><h3>Where we struggled</h3>
+    <p><strong>Assembly.</strong> One pod contact was intermittent. Another unit reported a fuel gauge error. With the wiring packed into a small shell, we had to isolate faults board by board.</p>
+    <p><strong>Pressure.</strong> Firmware 1.0.7 repeatedly read 343,743 Pa. Checking the configuration and rejecting out-of-range samples restored calibration in 1.0.8. The original trigger remains unknown.</p>
+    <p><strong>Reconnection.</strong> While the iPhone retried its connection, a Samsung saw at least 28 addresses from one device in 60 seconds. Android now checks for repeated advertisements over two seconds. Pairing succeeded after we disabled Bluetooth on the iPhone. We also captured a separate <a href="assets/iphone/reconnect-alert.png" class="alert-link">iPhone reconnect error</a> whose cause is still open.</p>
+   </article>
+   <article id="approach"><h3>With the same time and budget</h3>
+    <p>We’d compare the phone and device logs after a disconnect before adding watch faces. One reusable fixture could apply 20 controlled pulses per board and check all 40 board–pod combinations before another print run.</p>
+    <p>A quick mockup would let us ask what “15 draws left today” means, when it resets and which device it applies to.</p>
+   </article>
+   <article id="decisions"><h3>What we’d change next</h3>
+    <p><strong>Keep Bluetooth Low Energy.</strong> The phone already carries records, diagnostics and signed updates. We’d pause retries on the previous phone during handoff and time reconnection on both platforms.</p>
+    <p><strong>Improve the fit.</strong> We’d test spring or magnetic contacts in a keyed pod seat, keep the pressure sensor and try vibration for quiet reminders. The buzzer would still help locate the device.</p>
+    <p><strong>Test the market.</strong> One interviewee wanted to try PodLink. We’d compare a shared limit with separate limits on two devices and ask whether the proposed $229 price would be worth paying.</p>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="demo" class="mist"><div class="wrap note-row">
+ <h3>Demo video</h3><p>The full demonstration video is pending. The interactive replay covers the six recorded draws.</p><a class="textlink" href="#limit">View replay <svg class="up"><use href="#arrow"/></svg></a>
+</div></section>
+<section id="source" class="dark">
+ <div class="wrap block">
+  <div class="split">
+   <div class="copy">
+    <p class="eyebrow">For reviewers</p><h2>Project<br><em>source code.</em></h2>
+    <p>Sign in with a GitHub account that has access to the private ESE 5180 repository. These links open the <b>yibo</b> branch.</p>
+    <a class="button" href="https://github.com/ese5180/f26-t01-podlink/tree/yibo">Open private repository <svg><use href="#ext"/></svg></a>
+   </div>
+   <div class="code-links">
+    <a href="https://github.com/ese5180/f26-t01-podlink/blob/yibo/README.md">Full project documentation <svg><use href="#ext"/></svg></a>
+    <a href="https://github.com/ese5180/f26-t01-podlink/tree/yibo/firmware">Zephyr firmware <svg><use href="#ext"/></svg></a>
+    <a href="https://github.com/ese5180/f26-t01-podlink/tree/yibo/mobile">iPhone app and widgets <svg><use href="#ext"/></svg></a>
+    <a href="https://github.com/ese5180/f26-t01-podlink/tree/yibo/android">Android app <svg><use href="#ext"/></svg></a>
+    <a href="https://github.com/ese5180/f26-t01-podlink/tree/yibo/hardware/mechanical">Mechanical design <svg><use href="#ext"/></svg></a>
+    <a href="https://github.com/ese5180/f26-t01-podlink/tree/yibo/tests">Tests <svg><use href="#ext"/></svg></a>
+    <a href="https://github.com/ese5180/f26-t01-podlink/tree/yibo/docs/firmware/evidence">Validation records <svg><use href="#ext"/></svg></a>
+   </div>
+  </div>
+  <div id="disclosure">
+   <h3>AI disclosure</h3>
+   <p>We used OpenAI Codex for firmware, apps, tests, the hardware-in-the-loop workflow and this website. Anthropic Claude helped draft the report. AI also assisted with translation and organizing evidence. We checked results against device logs, Saleae traces and PPK2 measurements. A controlled change to the main stack from 4 KiB to 8 KiB resolved a reset during the first LVGL render.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="dark"><div class="wrap">
+ <div class="footer-brand"><a href="#overview" class="brand"><svg><use href="#mark"/></svg>PodLink</a><a class="circle" href="#overview" aria-label="Back to top"><svg class="up"><use href="#arrow"/></svg></a></div>
+ <div class="credits">
+  <p>Zhiyuan Chen · Ruoqi Wu · Yibo Wang<br>University of Pennsylvania · ESE 5180 · Fall 2026</p>
+  <div><a href="https://yibo08.github.io/podlink-final-report/">Report URL <svg><use href="#ext"/></svg></a> <a href="https://github.com/yibo08/podlink-final-report">Website files <svg><use href="#ext"/></svg></a></div>
+ </div>
+ <p class="fine">Classroom prototype for adults who already vape. The project did not evaluate health or cessation outcomes.</p>
+</div></footer>
+<dialog id="viewer" aria-label="Full photograph">
+ <button class="close circle" aria-label="Close image"><svg><use href="#plus"/></svg></button>
+ <img alt=""><a class="full" href="#design" target="_blank" rel="noopener">Open full size <svg><use href="#ext"/></svg></a>
+</dialog>
+</body>
+</html>
