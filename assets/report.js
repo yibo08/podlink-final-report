@@ -350,6 +350,24 @@
     orbit.style.removeProperty('--ry');
   });
 
+  // A file:// preview has no HTTP referrer for YouTube. Keep its direct link.
+  const cover = find('.film-cover');
+  if (cover && ['http:', 'https:'].includes(location.protocol)) {
+    cover.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.title = 'PodLink product demo on YouTube';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = 'https://www.youtube-nocookie.com/embed' + cover.pathname + '?autoplay=1&playsinline=1&rel=0';
+      cover.replaceWith(player);
+      player.scrollIntoView({block: 'nearest', behavior: 'instant'});
+      player.focus({preventScroll: true});
+    });
+  }
+
   const results = all('#results details');
   const expand = find('#expand');
   function syncDetails() {
